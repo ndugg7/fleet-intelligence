@@ -27,6 +27,55 @@ const SUGGESTED_PROMPTS = [
   'Generate this week’s Fleet operations briefing.',
 ];
 
+function renderInlineMarkdown(text: string): React.ReactNode[] {
+  const tokens = text.split(/(\*\*[^*]+\*\*|`[^`]+`|\*[^*]+\*)/g);
+  return tokens.map((tok, i) => {
+    if (tok.startsWith('**') && tok.endsWith('**')) {
+      return <strong key={i} className="font-semibold text-slate-900">{tok.slice(2, -2)}</strong>;
+    }
+    if (tok.startsWith('`') && tok.endsWith('`')) {
+      return <code key={i} className="px-1 py-0.5 rounded bg-slate-100 border border-slate-200 font-mono text-[11.5px] text-slate-800">{tok.slice(1, -1)}</code>;
+    }
+    if (tok.startsWith('*') && tok.endsWith('*') && tok.length > 2) {
+      return <em key={i} className="italic text-slate-700">{tok.slice(1, -1)}</em>;
+    }
+    return <React.Fragment key={i}>{tok}</React.Fragment>;
+  });
+}
+
+const SafeMarkdown: React.FC<{ content: string }> = ({ content }) => {
+  const lines = (content || '').split('\n');
+  return (
+    <div className="space-y-1.5 text-[13px] leading-relaxed text-slate-800">
+      {lines.map((rawLine, idx) => {
+        const line = rawLine.trim();
+        if (!line) return <div key={idx} className="h-1.5" />;
+        if (line.startsWith('### ')) {
+          return <h4 key={idx} className="text-[13px] font-semibold text-slate-900 pt-1">{renderInlineMarkdown(line.slice(4))}</h4>;
+        }
+        if (line.startsWith('## ')) {
+          return <h3 key={idx} className="text-sm font-semibold text-slate-900 pt-1.5 border-b border-slate-100 pb-0.5">{renderInlineMarkdown(line.slice(3))}</h3>;
+        }
+        if (line.startsWith('# ')) {
+          return <h2 key={idx} className="text-base font-semibold text-slate-900 pt-1">{renderInlineMarkdown(line.slice(2))}</h2>;
+        }
+        if (line.startsWith('> ')) {
+          return <blockquote key={idx} className="pl-3 border-l-2 border-teal-500 text-xs text-slate-600 italic">{renderInlineMarkdown(line.slice(2))}</blockquote>;
+        }
+        if (line.startsWith('- ') || line.startsWith('* ')) {
+          return (
+            <div key={idx} className="flex gap-2 pl-2">
+              <span className="text-teal-700 font-bold shrink-0">•</span>
+              <div>{renderInlineMarkdown(line.slice(2))}</div>
+            </div>
+          );
+        }
+        return <p key={idx}>{renderInlineMarkdown(line)}</p>;
+      })}
+    </div>
+  );
+};
+
 export const AgentConsole: React.FC = () => {
   const [question, setQuestion] = useState(SUGGESTED_PROMPTS[0]);
   const [history, setHistory] = useState<AgentResponse[]>([]);
@@ -107,7 +156,7 @@ export const AgentConsole: React.FC = () => {
         {mode && !mode.live_llm && (
           <p className="text-[11px] text-slate-500 border-t border-slate-100 pt-2">
             <strong>Transparent Mode Notice:</strong> Running in <strong>Structured Tool Engine</strong> mode because no{' '}
-            <code className="font-mono">GEMINI_API_KEY</code> is configured server-side. Every metric, correlation, forecast,
+            server-side Gemini API key is configured. Every metric, correlation, forecast,
             and document citation below is computed live from the database and RAG index. Adding a server-side Gemini key
             automatically enables Gemini synthesis over these exact tool outputs.
           </p>
@@ -166,9 +215,7 @@ export const AgentConsole: React.FC = () => {
             )}
 
             {/* Narrative Answer */}
-            <div className="prose prose-sm max-w-none text-slate-800 whitespace-pre-wrap text-[13px] leading-relaxed">
-              {res.answer}
-            </div>
+            <SafeMarkdown content={res.answer} />
 
             {/* Structured Table */}
             {res.table && (
@@ -198,38 +245,54 @@ export const AgentConsole: React.FC = () => {
             )}
 
             {/* Embedded Chart */}
-            {res.chart && (
-              <div className="border border-slate-200 rounded-md p-4">
-                <div className="text-xs font-semibold text-slate-800 mb-3">{res.chart.title}</div>
-                <div className="h-56">
-                  <ResponsiveContainer width="100%" height="100%">
-                    {res.chart.type === 'line' ? (
-                      <LineChart data={res.chart.data}>
-                        <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" />
-                        <XAxis dataKey={res.chart.xKey} tick={{ fontSize: 10 }} />
-                        <YAxis tick={{ fontSize: 10 }} />
-                        <Tooltip contentStyle={{ fontSize: 11 }} />
-                        <Legend wrapperStyle={{ fontSize: 11 }} />
-                        {res.chart.series.map((s) => (
-                          <Line key={s.key} type="monotone" dataKey={s.key} name={s.label} stroke={s.color} strokeWidth={2} />
-                        ))}
-                      </LineChart>
-                    ) : (
-                      <BarChart data={res.chart.data}>
-                        <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" />
-                        <XAxis dataKey={res.chart.xKey} tick={{ fontSize: 10 }} />
-                        <YAxis tick={{ fontSize: 10 }} />
-                        <Tooltip contentStyle={{ fontSize: 11 }} />
-                        <Legend wrapperStyle={{ fontSize: 11 }} />
-                        {res.chart.series.map((s) => (
-                          <Bar key={s.key} dataKey={s.key} name={s.label} fill={s.color} radius={[3, 3, 0, 0]} />
-                        ))}
-                      </BarChart>
-                    )}
-                  </ResponsiveContainer>
+            {res.chart && (() => {
+              const isHorizontalBar =
+                res.chart.type === 'bar' &&
+                res.chart.data.some((d) => String(d[res.chart!.xKey] ?? '').length > 16);
+              return (
+                <div className="border border-slate-200 rounded-md p-4">
+                  <div className="text-xs font-semibold text-slate-800 mb-3">{res.chart.title}</div>
+                  <div className={isHorizontalBar ? 'h-64' : 'h-56'}>
+                    <ResponsiveContainer width="100%" height="100%">
+                      {res.chart.type === 'line' ? (
+                        <LineChart data={res.chart.data}>
+                          <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" />
+                          <XAxis dataKey={res.chart.xKey} tick={{ fontSize: 10 }} />
+                          <YAxis tick={{ fontSize: 10 }} />
+                          <Tooltip contentStyle={{ fontSize: 11 }} />
+                          <Legend wrapperStyle={{ fontSize: 11 }} />
+                          {res.chart.series.map((s) => (
+                            <Line key={s.key} type="monotone" dataKey={s.key} name={s.label} stroke={s.color} strokeWidth={2} />
+                          ))}
+                        </LineChart>
+                      ) : isHorizontalBar ? (
+                        <BarChart data={res.chart.data} layout="vertical" margin={{ top: 4, right: 16, left: 12, bottom: 0 }}>
+                          <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" />
+                          <XAxis type="number" tick={{ fontSize: 10 }} />
+                          <YAxis type="category" dataKey={res.chart.xKey} width={190} tick={{ fontSize: 10 }} />
+                          <Tooltip contentStyle={{ fontSize: 11 }} />
+                          <Legend wrapperStyle={{ fontSize: 11 }} />
+                          {res.chart.series.map((s) => (
+                            <Bar key={s.key} dataKey={s.key} name={s.label} fill={s.color} radius={[0, 3, 3, 0]} />
+                          ))}
+                        </BarChart>
+                      ) : (
+                        <BarChart data={res.chart.data}>
+                          <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" />
+                          <XAxis dataKey={res.chart.xKey} tick={{ fontSize: 10 }} interval={0} />
+                          <YAxis tick={{ fontSize: 10 }} />
+                          <Tooltip contentStyle={{ fontSize: 11 }} />
+                          <Legend wrapperStyle={{ fontSize: 11 }} />
+                          {res.chart.series.map((s) => (
+                            <Bar key={s.key} dataKey={s.key} name={s.label} fill={s.color} radius={[3, 3, 0, 0]} />
+                          ))}
+                        </BarChart>
+                      )}
+                    </ResponsiveContainer>
+                  </div>
                 </div>
-              </div>
-            )}
+              );
+            })()}
 
             {/* Advisory Recommendations */}
             {res.recommendations.length > 0 && (
@@ -277,7 +340,7 @@ export const AgentConsole: React.FC = () => {
             <div className="border-t border-slate-100 pt-2.5 text-[11px] text-slate-500 space-y-0.5">
               <div className="font-semibold text-slate-600">Limitations & Governance</div>
               {res.limitations.map((l) => (
-                <div key={l}>• {l}</div>
+                <div key={l}>• {renderInlineMarkdown(l)}</div>
               ))}
             </div>
           </div>

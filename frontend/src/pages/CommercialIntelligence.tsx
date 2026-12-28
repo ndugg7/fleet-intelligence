@@ -66,7 +66,7 @@ export const CommercialIntelligence: React.FC<{ region: string }> = ({ region })
             <ResponsiveContainer width="100%" height="100%">
               <ScatterChart margin={{ top: 10, right: 16, left: -12, bottom: 4 }}>
                 <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" />
-                <XAxis type="number" dataKey="base_hourly_rate" name="Base $/hr" unit="$" domain={[70, 125]} tick={{ fontSize: 11 }} />
+                <XAxis type="number" dataKey="base_hourly_rate" name="Base $/hr" tickFormatter={(v) => `$${v}`} domain={[70, 125]} tick={{ fontSize: 11 }} />
                 <YAxis type="number" dataKey="composite_score" name="Score" domain={[55, 100]} tick={{ fontSize: 11 }} />
                 <ZAxis type="number" dataKey="total_rework_cost" range={[50, 420]} name="Rework $" />
                 <Tooltip
@@ -105,7 +105,7 @@ export const CommercialIntelligence: React.FC<{ region: string }> = ({ region })
               <BarChart data={data.regional_cost_comparison} margin={{ top: 10, right: 12, left: -12, bottom: 0 }}>
                 <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" />
                 <XAxis dataKey="region" tick={{ fontSize: 11 }} />
-                <YAxis tick={{ fontSize: 11 }} unit="$" />
+                <YAxis tick={{ fontSize: 11 }} tickFormatter={(v) => `$${v}`} />
                 <Tooltip contentStyle={{ fontSize: 12 }} />
                 <Legend wrapperStyle={{ fontSize: 11 }} />
                 <Bar dataKey="bls_hourly_benchmark" name="BLS W-2 Base Wage ($/hr)" fill="#0284c7" radius={[3, 3, 0, 0]} />

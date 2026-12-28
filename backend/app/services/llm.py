@@ -28,7 +28,7 @@ def active_llm_mode() -> dict[str, Any]:
     return {
         "provider": "structured_fallback",
         "model": "deterministic-tool-engine-v1",
-        "mode_label": "Structured Tool Engine (No GEMINI_API_KEY configured — real SQL/RAG/forecasting)",
+        "mode_label": "Structured Tool Engine (No server-side LLM key configured — real SQL/RAG/forecasting)",
         "live_llm": False,
     }
 

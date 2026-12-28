@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { Download, Search } from 'lucide-react';
-import { Line, LineChart, CartesianGrid, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts';
+import { Line, LineChart, CartesianGrid, Legend, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts';
 import { api } from '../lib/api';
 import { StatusPill } from '../components/StatusPill';
 import { DataBadge } from '../components/DataBadge';
@@ -180,6 +180,7 @@ export const PartnerIntelligence: React.FC<{ region: string; initialPartnerId?: 
                         <XAxis dataKey="month" tick={{ fontSize: 10, fill: '#64748b' }} />
                         <YAxis tick={{ fontSize: 10, fill: '#64748b' }} />
                         <Tooltip contentStyle={{ fontSize: 11 }} />
+                        <Legend wrapperStyle={{ fontSize: 11 }} />
                         <Line type="monotone" dataKey="on_time_pct" name="On-Time %" stroke="#0f766e" strokeWidth={1.8} dot={false} />
                         <Line type="monotone" dataKey="rework_pct" name="Rework %" stroke="#be123c" strokeWidth={1.8} dot={false} />
                       </LineChart>

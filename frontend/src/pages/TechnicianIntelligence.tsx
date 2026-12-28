@@ -74,12 +74,13 @@ export const TechnicianIntelligence: React.FC<{ region: string }> = ({ region })
           </div>
         </div>
 
-        <div className="lg:col-span-5 panel overflow-hidden">
-          <div className="px-5 py-3.5 border-b border-slate-200">
+        <div className="lg:col-span-5 panel overflow-hidden flex flex-col">
+          <div className="px-5 py-3.5 border-b border-slate-200 flex items-center justify-between">
             <h2 className="text-sm font-semibold text-slate-900">Certification Renewals Needed</h2>
+            <span className="text-[11px] font-mono text-slate-500">{(data.training_renewals || []).length} shown</span>
           </div>
-          <div className="max-h-72 overflow-y-auto divide-y divide-slate-100">
-            {(data.training_renewals || []).slice(0, 12).map((c: any) => (
+          <div className="flex-1 max-h-[410px] overflow-y-auto divide-y divide-slate-100">
+            {(data.training_renewals || []).slice(0, 20).map((c: any) => (
               <div key={c.cert_id} className="px-4 py-2.5 flex items-center justify-between gap-2 text-xs">
                 <div className="min-w-0">
                   <div className="font-medium text-slate-900 truncate">{c.full_name} ({c.partner_id})</div>

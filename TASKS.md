@@ -6,33 +6,28 @@
 ## Phase 1: Foundation
 - [x] Inspect local environment (`uv`/Python 3.12.13, Node 24.14.0, Git 2.53.0, Docker 29.6.1)
 - [x] Research Meter public sources and BLS SOC 49-2022 external wage benchmarks
-- [x] Initialize Git repository (`main`)
-- [x] Scaffold project structure, `.gitignore`, `.env.example`, `docker-compose.yml`, `SOURCES.md`
+- [x] Initialize standalone Git repository (`main`) strictly inside `fleet-intelligence`
 - [x] Define SQLAlchemy relational schema (17 tables incl. RAG & source registry)
-- [x] Build deterministic synthetic dataset generator (seed `20250901`) & embed 3 scenarios
+- [x] Build deterministic synthetic dataset generator (`seed=20250901`) & embed 3 scenarios
 - [x] Run data validation script and export `data/validation_report.json` (0 orphans)
 
 ## Phase 2: Functional Platform
 - [x] Install backend Python dependencies via `uv`
-- [x] Implement KPI engine & transparent 30/25/25/20 partner scorecard formulas
-- [x] Implement statistical forecasting service with 3-month holdout MAPE/RMSE evaluation
-- [x] Implement dynamic scenario simulation engine
-- [x] Implement root cause correlation analysis engine
-- [x] Build all FastAPI routers (overview, partners, technicians, deployments, commercial, field intel, agent, knowledge, reports)
+- [x] Implement KPI engine, 30/25/25/20 partner scorecard, forecasting (3M holdout MAPE/RMSE), scenario simulator, root cause analysis
+- [x] Build all FastAPI routers & Markdown report exports
 
 ## Phase 3: Intelligence Layer
-- [x] Implement RAG ingestion pipeline (cleaning, chunking, metadata extraction, pure-NumPy TF-IDF/SVD + BM25 hybrid RRF retrieval)
-- [x] Ingest 728 documents (public Meter summaries, BLS benchmark, SOPs, meeting notes, field reports, incidents, feedback, reviews, agreements)
-- [x] Implement pluggable LLM provider (Gemini API REST + explicitly labeled Structured Tool Engine fallback)
-- [x] Build tool-backed AI Operations Agent with read-only SQL guard, prompt-injection isolation (`FR-1999`), structured recommendations, charts/tables, and Markdown briefing export
+- [x] Implement RAG pipeline (pure-NumPy TF-IDF + 96-dim SVD + BM25 hybrid RRF) and ingest 728 docs/chunks
+- [x] Implement pluggable server-side LLM provider (Gemini REST API + transparent Structured Tool Engine fallback)
+- [x] Build tool-backed AI Operations Agent with read-only SQL guard & prompt-injection isolation (`FR-1999`)
 
-## Phase 4: Presentation & Verification
-- [x] Scaffold React + TypeScript + Vite + Tailwind + Recharts + Lucide + TanStack Query frontend
-- [x] Build Landing Page (independent PoC notice, author, architecture, placeholders)
-- [x] Build all 8 operational console pages (Overview, Partners, Technicians, Capacity & Scenarios, Commercial, Field Intel, AI Agent, Knowledge & Methodology)
-- [x] Pass 32/32 automated pytest tests (integrity, analytics, RAG, 16-question agent benchmark, SQL guard, prompt-injection, API)
-- [x] Pass clean frontend production build (`tsc -b && vite build`, 0 errors)
-- [x] Complete documentation (`README.md`, `AGENTS.md`, `ARCHITECTURE.md`, `DATA_DICTIONARY.md`, `DATA_METHODOLOGY.md`, `SOURCES.md`, `SECURITY.md`, `LIMITATIONS.md`, `TEST_REPORT.md`, `HANDOFF.md`, CI workflow, Dockerfiles)
-- [x] Commit cleanly to local Git (`main`)
-- [!] GitHub push blocked (`gh` CLI not installed in environment — exact manual push commands documented in `HANDOFF.md`)
-- [!] Interactive browser visual check deferred to host terminals (sandbox isolates localhost ports per command)
+## Phase 4: Integration, QA & Deployment Prep
+- [x] Verify workspace & repository isolation (0 unrelated refs, 0 secrets)
+- [x] Create standalone private GitHub repository (`https://github.com/ndugg7/fleet-intelligence`) and push `main`
+- [x] Launch local FastAPI (`:8000`) & Vite (`:5173`) and complete full 9-page browser QA (0 console errors, 0 failed HTTP requests)
+- [x] Fix visual polish issues found in browser QA (Markdown rendering, horizontal bar labels, chart labels/legends, `$` ticks, sidebar alignment, table wrapping, slider reset, `96-dim` alignment)
+- [x] Pass **34/34** backend pytest tests + clean frontend production build (`0` secret hits in `dist/`)
+- [x] Prepare isolated deployment configs (`frontend/vercel.json`, `render.yaml`, `backend/Dockerfile`, `frontend/Dockerfile`, `docker-compose.yml`)
+- [x] Re-verify polished UI screenshots in browser (0 console errors, 0 failed HTTP requests)
+- [!] Live Gemini API synthesis pending isolated project-specific `GEMINI_API_KEY` from owner
+- [!] Live public cloud deployment pending explicit owner account/project selection (no existing/unrelated cloud projects touched)

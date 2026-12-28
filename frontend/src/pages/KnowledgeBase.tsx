@@ -37,18 +37,18 @@ export const KnowledgeBase: React.FC = () => {
             <tbody>
               {(data.sources || []).map((s: any) => (
                 <tr key={s.source_id} className="hover:bg-slate-50">
-                  <td className="table-td font-mono text-xs font-semibold text-slate-900">{s.source_id}</td>
+                  <td className="table-td font-mono text-xs font-semibold text-slate-900 whitespace-nowrap">{s.source_id}</td>
                   <td className="table-td text-xs">
                     <div className="font-medium text-slate-900">{s.title}</div>
                     <div className="text-slate-500 mt-0.5">{s.summary}</div>
                   </td>
-                  <td className="table-td">
+                  <td className="table-td whitespace-nowrap">
                     <DataBadge
                       kind={s.provenance.includes('Public') ? 'public' : s.provenance.includes('External') ? 'external' : 'synthetic'}
                       label={s.provenance}
                     />
                   </td>
-                  <td className="table-td text-xs font-mono text-slate-500">{s.retrieval_date}</td>
+                  <td className="table-td text-xs font-mono text-slate-500 whitespace-nowrap">{s.retrieval_date}</td>
                   <td className="table-td text-xs">
                     {s.url.startsWith('http') ? (
                       <a href={s.url} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 text-teal-700 hover:underline">

@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import {
   Area,
@@ -22,6 +22,15 @@ export const CapacityPlanning: React.FC<{ region: string }> = ({ region }) => {
   const [productivity, setProductivity] = useState(0);
   const [rateChange, setRateChange] = useState(0);
   const [addedSlots, setAddedSlots] = useState(0);
+
+  useEffect(() => {
+    setDemandGrowth(0);
+    setCapChange(0);
+    setAvailability(100);
+    setProductivity(0);
+    setRateChange(0);
+    setAddedSlots(0);
+  }, [region]);
 
   const fcQuery = useQuery({
     queryKey: ['forecast', region],
@@ -76,7 +85,7 @@ export const CapacityPlanning: React.FC<{ region: string }> = ({ region }) => {
               <YAxis tick={{ fontSize: 11, fill: '#64748b' }} />
               <Tooltip contentStyle={{ fontSize: 12, borderRadius: 6 }} />
               <Legend wrapperStyle={{ fontSize: 11 }} />
-              <Area type="monotone" dataKey="upper_bound" name="Upper Band" stroke="none" fill="#99f6e4" fillOpacity={0.35} />
+              <Area type="monotone" dataKey="upper_bound" name="Upper Band" stroke="#0d9488" strokeOpacity={0.35} strokeWidth={1} fill="#99f6e4" fillOpacity={0.28} />
               <Line type="monotone" dataKey="deployments_count" name="Demand (Actual/Forecast)" stroke="#0f766e" strokeWidth={2.2} dot={{ r: 2 }} />
               <Line type="monotone" dataKey="available_capacity" name="Available Capacity" stroke="#1e293b" strokeWidth={2} strokeDasharray="5 4" dot={false} />
             </ComposedChart>

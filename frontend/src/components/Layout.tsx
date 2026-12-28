@@ -81,14 +81,14 @@ export const Layout: React.FC<LayoutProps> = ({ page, onNavigate, region, onRegi
                 onNavigate(id);
                 setMobileOpen(false);
               }}
-              className={`w-full flex items-center gap-2.5 px-3 py-2 rounded-md text-[13px] font-medium transition ${
+              className={`w-full text-left flex items-center gap-2.5 px-3 py-2 rounded-md text-[13px] font-medium transition ${
                 active
                   ? 'bg-teal-700/25 text-teal-300 border border-teal-600/30'
                   : 'text-slate-300 hover:bg-slate-800/70 hover:text-white border border-transparent'
               }`}
             >
               <Icon className="w-4 h-4 shrink-0" />
-              {label}
+              <span className="truncate">{label}</span>
             </button>
           );
         })}
@@ -105,7 +105,7 @@ export const Layout: React.FC<LayoutProps> = ({ page, onNavigate, region, onRegi
   return (
     <div className="min-h-screen flex bg-[#f7f8fa]">
       {/* Desktop sidebar */}
-      <aside className="hidden lg:block w-60 shrink-0 fixed inset-y-0 left-0 z-30">{navContent}</aside>
+      <aside className="hidden lg:block w-64 shrink-0 fixed inset-y-0 left-0 z-30">{navContent}</aside>
 
       {/* Mobile drawer */}
       {mobileOpen && (
@@ -116,7 +116,7 @@ export const Layout: React.FC<LayoutProps> = ({ page, onNavigate, region, onRegi
       )}
 
       {/* Main content */}
-      <div className="flex-1 lg:pl-60 flex flex-col min-w-0">
+      <div className="flex-1 lg:pl-64 flex flex-col min-w-0">
         <header className="sticky top-0 z-20 bg-white/95 backdrop-blur border-b border-slate-200 px-4 sm:px-6 h-14 flex items-center justify-between gap-4">
           <div className="flex items-center gap-3 min-w-0">
             <button className="lg:hidden p-1.5 rounded hover:bg-slate-100" onClick={() => setMobileOpen(true)}>
@@ -127,15 +127,15 @@ export const Layout: React.FC<LayoutProps> = ({ page, onNavigate, region, onRegi
               Public Meter facts (`PUB-*`) & BLS wages (`EXT-*`) tagged separately
             </span>
           </div>
-          <div className="flex items-center gap-2">
-            <label htmlFor="region-select" className="hidden sm:inline text-[11px] font-medium text-slate-500 uppercase tracking-wide">
+          <div className="flex items-center gap-2 shrink-0">
+            <label htmlFor="region-select" className="hidden sm:inline text-[11px] font-medium text-slate-500 uppercase tracking-wide whitespace-nowrap">
               Region
             </label>
             <select
               id="region-select"
               value={region}
               onChange={(e) => onRegionChange(e.target.value)}
-              className="text-xs font-medium text-slate-700 bg-slate-50 border border-slate-200 rounded-md px-2.5 py-1.5 focus:outline-none focus:ring-2 focus:ring-teal-600/30"
+              className="text-xs font-medium text-slate-700 bg-slate-50 border border-slate-200 rounded-md px-2.5 py-1.5 whitespace-nowrap focus:outline-none focus:ring-2 focus:ring-teal-600/30"
             >
               {REGIONS.map((r) => (
                 <option key={r} value={r}>

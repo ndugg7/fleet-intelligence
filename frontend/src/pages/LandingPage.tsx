@@ -172,9 +172,20 @@ export const LandingPage: React.FC<{ onNavigate: (p: NavPage) => void }> = ({ on
             </div>
             <p className="text-xs text-slate-500">Placeholder — walkthrough recording to be linked here once published.</p>
           </div>
-          <div className="panel p-5 border-dashed border-slate-300 bg-slate-50/50 space-y-1.5">
-            <div className="text-xs font-semibold text-slate-700">GitHub Repository</div>
-            <p className="text-xs text-slate-500">Private repository pending GitHub CLI authentication (`gh` not installed in local build environment).</p>
+          <div className="panel p-5 space-y-1.5">
+            <div className="flex items-center justify-between gap-2">
+              <div className="text-xs font-semibold text-slate-700">GitHub Repository</div>
+              <span className="text-[10px] font-mono px-1.5 py-0.5 rounded bg-slate-100 text-slate-600 border border-slate-200">Private</span>
+            </div>
+            <a
+              href="https://github.com/ndugg7/fleet-intelligence"
+              target="_blank"
+              rel="noreferrer"
+              className="text-xs font-medium text-teal-700 hover:underline break-all"
+            >
+              github.com/ndugg7/fleet-intelligence
+            </a>
+            <p className="text-[11px] text-slate-500">Standalone private repository; visibility remains private until approved.</p>
           </div>
         </section>
       </main>

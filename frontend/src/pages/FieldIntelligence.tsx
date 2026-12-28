@@ -111,7 +111,7 @@ export const FieldIntelligence: React.FC<{ region: string }> = ({ region }) => {
                 <BarChart data={(s.incident_types || []).slice(0, 7)} layout="vertical" margin={{ top: 4, right: 16, left: 20, bottom: 0 }}>
                   <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" />
                   <XAxis type="number" tick={{ fontSize: 11 }} />
-                  <YAxis type="category" dataKey="incident_type" width={160} tick={{ fontSize: 10 }} />
+                  <YAxis type="category" dataKey="incident_type" width={195} tick={{ fontSize: 10 }} />
                   <Tooltip contentStyle={{ fontSize: 12 }} />
                   <Bar dataKey="cnt" name="Incidents" fill="#be123c" radius={[0, 3, 3, 0]} />
                 </BarChart>

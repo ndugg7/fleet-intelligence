@@ -61,7 +61,7 @@ def knowledge_overview(db: Session = Depends(get_db)):
         ],
         "retrieval_methodology": (
             "Hybrid Reciprocal Rank Fusion (RRF): combines BM25Okapi lexical keyword ranking (55% weight) "
-            "with L2-normalized TF-IDF + 128-dim TruncatedSVD dense semantic similarity (45% weight) "
+            "with L2-normalized TF-IDF + 96-dim TruncatedSVD dense semantic similarity (45% weight) "
             "plus pre-ranking metadata filtering (region, partner_id, source_type, provenance). "
             "Pluggable embedding layer supports BGE/SentenceTransformers or Gemini embeddings via config."
         ),

@@ -145,7 +145,7 @@ export const ExecutiveOverview: React.FC<{ region: string; onNavigate: (p: NavPa
           <div className="flex items-center justify-between mb-4">
             <div>
               <h2 className="text-sm font-semibold text-slate-900">Rework Rate Trend</h2>
-              <p className="text-xs text-slate-500">Monthly rework incidence vs. 5% cap</p>
+              <p className="text-xs text-slate-500">Monthly rework incidence vs. 5% cap (dashed line)</p>
             </div>
             <DataBadge kind="model" label="Target <5%" />
           </div>
@@ -156,7 +156,7 @@ export const ExecutiveOverview: React.FC<{ region: string; onNavigate: (p: NavPa
                 <XAxis dataKey="month" tick={{ fontSize: 11, fill: '#64748b' }} />
                 <YAxis tick={{ fontSize: 11, fill: '#64748b' }} unit="%" />
                 <Tooltip contentStyle={{ fontSize: 12, borderRadius: 6, borderColor: '#cbd5e1' }} />
-                <ReferenceLine y={5} stroke="#be123c" strokeDasharray="4 4" label={{ value: '5% Cap', position: 'top', fontSize: 10, fill: '#be123c' }} />
+                <ReferenceLine y={5} stroke="#be123c" strokeWidth={1.5} strokeDasharray="4 4" />
                 <Bar dataKey="rework_pct" name="Rework %" fill="#be123c" radius={[3, 3, 0, 0]} />
               </BarChart>
             </ResponsiveContainer>

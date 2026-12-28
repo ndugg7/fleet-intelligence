@@ -48,3 +48,17 @@ def test_scenario_and_reports_endpoints():
 def test_readonly_sql_endpoint_rejects_write():
     res = client.post("/api/agent/sql", json={"sql": "DELETE FROM deployments"})
     assert res.status_code == 400
+
+
+def test_knowledge_methodology_matches_embedder_dims():
+    res = client.get("/api/knowledge")
+    assert res.status_code == 200
+    assert "96-dim TruncatedSVD" in res.json()["retrieval_methodology"]
+
+
+def test_agent_status_never_exposes_api_key():
+    res = client.get("/api/agent/status")
+    assert res.status_code == 200
+    body_text = res.text.lower()
+    assert "gemini_api_key" not in body_text
+    assert "aiza" not in body_text
