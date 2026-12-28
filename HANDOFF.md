@@ -1,26 +1,42 @@
-# HANDOFF.md — Continuation Guide
+# HANDOFF.md — Continuation & Render Deployment Guide
 
 ## Current State (2026-12-28)
 - **Workspace:** `C:\Users\nandl\.gemini\antigravity\scratch\fleet-intelligence` (strictly isolated)
-- **GitHub Repository:** `https://github.com/ndugg7/fleet-intelligence` (**private**, branch `main`)
-- **Backend Tests:** **34/34 passed** (`pytest -v`)
-- **Frontend Build:** **Passed** (`tsc -b && vite build`, `0` secret hits in `dist/`)
-- **Browser QA:** All **9 pages** verified live with **0 console errors** and **0 failed network requests**. All minor visual issues resolved.
-- **Live AI Mode:** Ready for Gemini API (`GEMINI_API_KEY` in project-local `.env`); currently running transparently in **Structured Tool Engine** mode (`live_llm: false`).
+- **GitHub Repository:** `https://github.com/ndugg7/fleet-intelligence` (**public**, branch `main`)
+- **Hosting Strategy:** **Render-only** (free Web Service backend + free Static Site frontend; zero Vercel or external DB dependency)
+- **Backend Deployment:** Already created manually on Render Free tier and building (`fleet-intelligence-api`). **Do NOT re-apply `render.yaml` Blueprint** or you will create a duplicate backend.
+- **AI Mode:** Transparent **Structured Tool Engine** (`live_llm: false`, zero API spend). Optional dedicated `GEMINI_API_KEY` can be added later to Render backend env vars without redeploying frontend.
 
-## Isolated Deployment Blueprint (Zero Paid Resources Required to Start)
-Do **not** link or modify any unrelated Vercel, Supabase, or hosting projects.
+## Exact Manual Steps Remaining on Render
 
-### Option A — Free-Tier Standalone Cloud Deployment
-1. **Backend (Render free Docker service):**
-   - Connect **only** `ndugg7/fleet-intelligence` via `render.yaml` (`rootDir: backend`, `Dockerfile`).
-   - Add server-side env vars: `GEMINI_API_KEY` (optional, project-specific), `CORS_ORIGINS=https://<your-vercel-domain>.vercel.app`.
-   - Health check: `/api/health` (automatically runs SQLite + 728-doc RAG index built inside the image — no external DB required for a read-only demo!).
-2. **Frontend (Vercel new standalone project):**
-   - Import **only** `ndugg7/fleet-intelligence`, set Root Directory to `frontend` (`frontend/vercel.json` is preconfigured with SPA rewrites and security headers).
-   - Set env var `VITE_API_BASE_URL=https://<your-render-service>.onrender.com`.
-   - Deploy and update backend `CORS_ORIGINS` with the final Vercel URL.
-3. **Optional Supabase PostgreSQL (`pgvector`):** Create a **brand-new** standalone project if persistent Postgres storage is desired; set `DATABASE_URL`.
+### Step 1 — Create Frontend as a **Separate Static Site** (Do NOT use Blueprint)
+In Render Dashboard → **New +** → **Static Site**:
+- **Repository:** `ndugg7/fleet-intelligence`
+- **Branch:** `main`
+- **Name:** `fleet-intelligence-web`
+- **Root Directory:** `frontend`
+- **Build Command:** `npm ci && npm run build`
+- **Publish Directory:** `dist`
+- **Environment Variable:**
+  - `VITE_API_BASE_URL` = `https://<your-existing-backend-service>.onrender.com` *(no trailing slash needed — code also strips it automatically)*
+- **Redirects / Rewrites** (after creating, open **Redirects/Rewrites** tab):
+  - Source: `/*` | Destination: `/index.html` | Action: **Rewrite**
+- **Response Headers** (optional, under **Headers** tab):
+  - `X-Content-Type-Options: nosniff`
+  - `X-Frame-Options: DENY`
+  - `Referrer-Policy: strict-origin-when-cross-origin`
+
+### Step 2 — Set Exact CORS on the Existing Backend Web Service
+Open your existing backend Web Service → **Environment**:
+- `CORS_ORIGINS` = `https://<your-static-site>.onrender.com` *(exact origin, comma-separated if adding localhost for testing)*
+- Confirm `DATA_DIR` = `/app/data`, `RATE_LIMIT_PER_MINUTE` = `60`, `AGENT_RATE_LIMIT_PER_MINUTE` = `15`, `GEMINI_DAILY_LIMIT` = `150`, `EMBEDDING_PROVIDER` = `local_tfidf_svd`.
+- Save & let Render redeploy/restart.
+
+### Step 3 — Share Both Live URLs for Final End-to-End Public QA
+Once both URLs are live:
+- Backend: `https://<your-existing-backend-service>.onrender.com`
+- Frontend: `https://<your-static-site>.onrender.com`
+Share them back so full browser QA runs against the actual deployed app (cold start, all 9 pages, 3 scenarios, reports, mobile & desktop).
 
 ## Local Run Commands
 ```powershell

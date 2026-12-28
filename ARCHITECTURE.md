@@ -29,7 +29,16 @@
 - **Transparent LLM Abstraction:** `app/services/llm.py` supports server-side Gemini REST API synthesis (`GEMINI_API_KEY`). When unset, it transparently runs `structured_fallback` (`live_llm: false`), computing every metric, citation, table, and chart live from the database.
 - **Pure-NumPy LSA Embeddings:** Avoids heavy PyTorch downloads and Windows Application Control DLL blocks while providing fast dense semantic similarity fused with BM25 lexical matching via Reciprocal Rank Fusion (55% BM25, 45% dense cosine).
 
-## Deployment Blueprint
-- **Frontend:** Vercel (`frontend/`, build command `npm run build`, output `dist/`, env `VITE_API_BASE_URL`).
-- **Database:** Supabase PostgreSQL with `pgvector` extension enabled (`DATABASE_URL`).
-- **Backend:** Render / Railway / Fly.io container using `backend/Dockerfile` with `GEMINI_API_KEY` set as a server-side secret, CORS locked to Vercel origin, and sliding-window rate limiting enabled.
+## Deployment Blueprint (Render-Only — Complete Isolation)
+Both services run independently on **Render Free Tier** (`$0/mo`, zero paid services or Vercel dependency):
+- **Backend (`fleet-intelligence-api` — Render Web Service, Docker):**
+  - Root directory: `backend` | Dockerfile: `backend/Dockerfile` | Health check: `/api/health`
+  - Builds deterministic SQLite DB + 728-doc RAG index during image build (`DATA_DIR=/app/data`).
+  - Dynamic `$PORT` binding, sliding-window IP rate limiting (`60/min` API, `15/min` agent), strict `CORS_ORIGINS` locked to the Render Static Site origin.
+  - Optional `GEMINI_API_KEY` (server-side secret, `x-goog-api-key` header, `150/day` cap, `18s` timeout); runs transparently in **Structured Tool Engine** mode when unset.
+- **Frontend (`fleet-intelligence-web` — Render Static Site):**
+  - Root directory: `frontend` | Build command: `npm ci && npm run build` | Publish directory: `dist`
+  - Env var: `VITE_API_BASE_URL=https://<backend-service>.onrender.com` (trailing slash auto-stripped in `src/lib/api.ts`).
+  - Rewrite rule: `/*` → `/index.html` (SPA Rewrite).
+  - Pre-warms `/api/health` on the Landing Page and displays a friendly cold-start banner with automatic retry while the free-tier API wakes up.
+- **Optional Future DB:** `docker-compose.yml` (`pgvector/pgvector:pg16`) or a standalone PostgreSQL database via `DATABASE_URL`.

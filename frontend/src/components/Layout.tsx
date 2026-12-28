@@ -1,4 +1,5 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
+import { useQuery } from '@tanstack/react-query';
 import {
   Activity,
   BarChart3,
@@ -8,11 +9,13 @@ import {
   Building2,
   FileSearch,
   Home,
+  Loader2,
   Menu,
   Users,
   X,
 } from 'lucide-react';
 import type { NavPage } from '../types';
+import { api } from '../lib/api';
 import { DataBadge } from './DataBadge';
 
 interface LayoutProps {
@@ -38,6 +41,24 @@ const REGIONS = ['All Regions', 'Northeast', 'West', 'Midwest', 'Southeast', 'Te
 
 export const Layout: React.FC<LayoutProps> = ({ page, onNavigate, region, onRegionChange, children }) => {
   const [mobileOpen, setMobileOpen] = React.useState(false);
+  const [showWakeBanner, setShowWakeBanner] = useState(false);
+
+  const healthQuery = useQuery({
+    queryKey: ['api-health'],
+    queryFn: api.health,
+    staleTime: 5 * 60_000,
+    retry: 4,
+    retryDelay: (attempt) => Math.min(2500 * 2 ** attempt, 8000),
+  });
+
+  useEffect(() => {
+    if (!healthQuery.isPending) {
+      setShowWakeBanner(false);
+      return;
+    }
+    const t = window.setTimeout(() => setShowWakeBanner(true), 2500);
+    return () => window.clearTimeout(t);
+  }, [healthQuery.isPending]);
 
   const navContent = (
     <div className="flex flex-col h-full bg-[#0f172a] text-slate-200">
@@ -146,7 +167,28 @@ export const Layout: React.FC<LayoutProps> = ({ page, onNavigate, region, onRegi
           </div>
         </header>
 
-        <main className="flex-1 p-4 sm:p-6 max-w-[1440px] w-full mx-auto">{children}</main>
+        <main className="flex-1 p-4 sm:p-6 max-w-[1440px] w-full mx-auto">
+          {showWakeBanner && (
+            <div className="mb-4 panel px-4 py-3 border-amber-200 bg-amber-50 flex items-center gap-2.5 text-xs text-amber-900">
+              <Loader2 className="w-4 h-4 animate-spin shrink-0 text-amber-700" />
+              <span>
+                Connecting to the API service. On the free hosting tier, first wake-up after idle can take 20–50 seconds — retrying automatically.
+              </span>
+            </div>
+          )}
+          {healthQuery.isError && (
+            <div className="mb-4 panel px-4 py-3 border-rose-200 bg-rose-50 flex flex-wrap items-center justify-between gap-2 text-xs text-rose-900">
+              <span>Unable to reach the backend API right now. It may still be starting up or finishing deployment.</span>
+              <button
+                onClick={() => healthQuery.refetch()}
+                className="px-2.5 py-1 rounded bg-white border border-rose-300 font-medium text-rose-800 hover:bg-rose-100"
+              >
+                Retry Connection
+              </button>
+            </div>
+          )}
+          {children}
+        </main>
       </div>
     </div>
   );

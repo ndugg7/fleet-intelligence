@@ -1,4 +1,12 @@
+# Fleet Intelligence — Render Blueprint Reference
+#
+# IMPORTANT: If you ALREADY created the `fleet-intelligence-api` Web Service
+# in Render manually, DO NOT apply this Blueprint in a way that creates a
+# duplicate backend service. Instead, create ONLY the Static Site manually
+# using the exact settings documented in HANDOFF.md.
+
 services:
+  # 1. Backend API — Free Render Web Service (Docker)
   - type: web
     name: fleet-intelligence-api
     runtime: docker
@@ -29,3 +37,28 @@ services:
         value: "15"
       - key: EMBEDDING_PROVIDER
         value: local_tfidf_svd
+
+  # 2. Frontend UI — Free Render Static Site (React / Vite)
+  - type: web
+    name: fleet-intelligence-web
+    runtime: static
+    rootDir: frontend
+    buildCommand: npm ci && npm run build
+    staticPublishPath: dist
+    envVars:
+      - key: VITE_API_BASE_URL
+        sync: false
+    headers:
+      - path: /*
+        name: X-Content-Type-Options
+        value: nosniff
+      - path: /*
+        name: X-Frame-Options
+        value: DENY
+      - path: /*
+        name: Referrer-Policy
+        value: strict-origin-when-cross-origin
+    routes:
+      - type: rewrite
+        source: /*
+        destination: /index.html

@@ -23,11 +23,11 @@
 
 ## Phase 4: Integration, QA & Deployment Prep
 - [x] Verify workspace & repository isolation (0 unrelated refs, 0 secrets)
-- [x] Create standalone private GitHub repository (`https://github.com/ndugg7/fleet-intelligence`) and push `main`
+- [x] Create standalone GitHub repository (`https://github.com/ndugg7/fleet-intelligence`, now **public**) and push `main`
 - [x] Launch local FastAPI (`:8000`) & Vite (`:5173`) and complete full 9-page browser QA (0 console errors, 0 failed HTTP requests)
 - [x] Fix visual polish issues found in browser QA (Markdown rendering, horizontal bar labels, chart labels/legends, `$` ticks, sidebar alignment, table wrapping, slider reset, `96-dim` alignment)
-- [x] Pass **34/34** backend pytest tests + clean frontend production build (`0` secret hits in `dist/`)
-- [x] Prepare isolated deployment configs (`frontend/vercel.json`, `render.yaml`, `backend/Dockerfile`, `frontend/Dockerfile`, `docker-compose.yml`)
+- [x] Pass **35/35** backend pytest tests + clean frontend production build (`0` secret hits in `dist/`)
+- [x] Configure Render-only deployment (`render.yaml` reference, `backend/Dockerfile`, removed `frontend/vercel.json`, added cold-start pre-warming, retries, and wake-up banner)
 - [x] Re-verify polished UI screenshots in browser (0 console errors, 0 failed HTTP requests)
-- [!] Live Gemini API synthesis pending isolated project-specific `GEMINI_API_KEY` from owner
-- [!] Live public cloud deployment pending explicit owner account/project selection (no existing/unrelated cloud projects touched)
+- [~] Finalize Render Static Site creation + backend `CORS_ORIGINS` + live hosted end-to-end QA
+- [ ] Optional: add dedicated project-specific `GEMINI_API_KEY` to Render backend env vars when ready (app runs cleanly in Structured Tool Engine fallback)

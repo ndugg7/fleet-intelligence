@@ -1,9 +1,15 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import { ArrowRight, BarChart3, Bot, Database, ShieldCheck } from 'lucide-react';
 import type { NavPage } from '../types';
 import { DataBadge } from '../components/DataBadge';
+import { api } from '../lib/api';
 
 export const LandingPage: React.FC<{ onNavigate: (p: NavPage) => void }> = ({ onNavigate }) => {
+  useEffect(() => {
+    // Gently wake free-tier backend while visitor reads the overview
+    api.health().catch(() => {});
+  }, []);
+
   return (
     <div className="min-h-screen bg-[#f7f8fa] text-slate-900">
       {/* Top Bar */}
