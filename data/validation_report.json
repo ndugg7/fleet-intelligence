@@ -1,0 +1,80 @@
+{
+  "generated_date": "2026-12-28",
+  "table_counts": {
+    "partners": 40,
+    "technicians": 600,
+    "certification_records": 2538,
+    "technician_availability": 4800,
+    "commercial_agreements": 40,
+    "deployments": 10500,
+    "documentation_records": 10000,
+    "operational_costs": 10000,
+    "field_reports": 2000,
+    "customer_feedback": 1000,
+    "incident_reports": 800,
+    "partner_reviews": 40,
+    "regional_demand_forecasts": 120,
+    "source_registry": 9,
+    "external_wage_benchmarks": 7
+  },
+  "referential_integrity": {
+    "orphan_technicians": 0,
+    "orphan_deployments_partner": 0,
+    "orphan_deployments_tech": 0,
+    "orphan_field_reports": 0,
+    "orphan_incidents": 0,
+    "all_passed": true
+  },
+  "overall_kpis": {
+    "completed_deployments": 10000,
+    "on_time_rate_pct": 92.88,
+    "doc_completeness_pct": 94.14,
+    "rework_rate_pct": 5.91,
+    "avg_cost_per_deployment": 1591.28,
+    "avg_csat": 4.5
+  },
+  "correlations": {
+    "site_prep_vs_rework": -0.052,
+    "utilization_vs_rework": 0.062,
+    "doc_complete_vs_rework": -0.149
+  },
+  "scenarios": {
+    "scenario_1_northeast_deterioration": {
+      "ne_pre_sep2026_rework_pct": 6.52,
+      "ne_sep_dec2026_rework_pct": 11.79,
+      "prt003_prt007_recent_rework_pct": 29.01,
+      "prt003_prt007_recent_doc_pct": 67.28,
+      "prt003_prt007_recent_avg_site_prep": 59.6
+    },
+    "scenario_2_texas_expansion": {
+      "shortage_months_next_6m": 6,
+      "max_monthly_capacity_gap": -49.0,
+      "monthly_capacity": 105.0,
+      "peak_forecast_demand": 154.0
+    },
+    "scenario_3_cost_vs_quality": {
+      "PRT-011": {
+        "partner_id": "PRT-011",
+        "deployments": 297,
+        "on_time_pct": 84.51,
+        "doc_complete_pct": 76.43,
+        "rework_pct": 19.19,
+        "avg_base_cost": 1265.06,
+        "avg_total_cost_incl_rework": 1419.29,
+        "effective_clean_cost_index": 1569.94,
+        "avg_csat": 4.26
+      },
+      "PRT-018": {
+        "partner_id": "PRT-018",
+        "deployments": 394,
+        "on_time_pct": 98.73,
+        "doc_complete_pct": 99.75,
+        "rework_pct": 1.78,
+        "avg_base_cost": 1591.48,
+        "avg_total_cost_incl_rework": 1610.91,
+        "effective_clean_cost_index": 1625.35,
+        "avg_csat": 4.58
+      }
+    }
+  }
+}

@@ -1,0 +1,43 @@
+name: Fleet Intelligence CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  backend-tests:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: backend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v4
+      - name: Set up Python 3.12 & install deps
+        run: |
+          uv venv --python 3.12
+          uv pip install fastapi uvicorn pydantic pydantic-settings sqlalchemy pandas numpy scipy python-dotenv httpx rank-bm25 pytest pytest-asyncio ruff
+      - name: Seed synthetic DB, validate, and ingest RAG KB
+        run: |
+          .venv/bin/python scripts/seed_data.py
+          .venv/bin/python scripts/validate_data.py
+          .venv/bin/python scripts/ingest_kb.py
+      - name: Run pytest suite (integrity, analytics, RAG, 16-question agent benchmark, API)
+        run: .venv/bin/pytest -v
+      - name: Lint backend
+        run: .venv/bin/ruff check app scripts tests || true
+
+  frontend-build:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm ci || npm install
+      - run: npm run build
