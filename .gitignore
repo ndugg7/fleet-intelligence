@@ -29,9 +29,11 @@ data/*.db
 data/*.db-wal
 data/*.db-shm
 data/*.sqlite
+data/*.npy
 data/*.npz
 data/*.pkl
 data/kb_index.*
+**/*.tsbuildinfo
 
 # OS / IDE
 .DS_Store
