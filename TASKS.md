@@ -29,5 +29,6 @@
 - [x] Pass **35/35** backend pytest tests + clean frontend production build (`0` secret hits in `dist/`)
 - [x] Configure Render-only deployment (`render.yaml` reference, `backend/Dockerfile`, removed `frontend/vercel.json`, added cold-start pre-warming, retries, and wake-up banner)
 - [x] Re-verify polished UI screenshots in browser (0 console errors, 0 failed HTTP requests)
-- [~] Finalize Render Static Site creation + backend `CORS_ORIGINS` + live hosted end-to-end QA
+- [x] Finalize Render Static Site creation + backend `CORS_ORIGINS` + live hosted end-to-end QA (11/11 passed on desktop & mobile, 0 errors)
+- [x] Update `README.md`, `HANDOFF.md`, and `TASKS.md` with verified live URLs and final release results
 - [ ] Optional: add dedicated project-specific `GEMINI_API_KEY` to Render backend env vars when ready (app runs cleanly in Structured Tool Engine fallback)

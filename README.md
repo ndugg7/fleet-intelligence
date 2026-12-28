@@ -4,6 +4,13 @@
 **Author:** Nandlal Duggirala  
 **Status:** Independent Proof of Concept (Not affiliated with, endorsed by, or an official product of Meter)
 
+- **Live Public Demo:** https://fleet-intelligence-web-kjql.onrender.com
+- **Live Backend API:** https://fleet-intelligence-5o5z.onrender.com (`/api/health`)
+- **Public GitHub Repo:** https://github.com/ndugg7/fleet-intelligence
+
+> **Free-Tier Notice:** Hosted on Render Free Tier (`$0/mo`). The first request after 15 minutes of inactivity wakes the API (typically 20–50s); the UI pre-warms `/api/health` on the Landing Page and displays a friendly wake-up banner with automatic retries.  
+> **AI Mode Notice:** Runs transparently in **Structured Tool Engine** mode (`live_llm: false`, zero API cost) — every KPI, forecast, correlation, table, chart, and citation is computed live from the database and hybrid RAG index (`728` docs/chunks). Adding a dedicated server-side `GEMINI_API_KEY` automatically activates live Gemini synthesis.
+
 Fleet Intelligence is a full-stack operational decision-support platform designed around the publicly documented objectives of enterprise network deployment partner operations (such as Meter Fleet): maintaining `>=95%` on-time technician arrival, `100%` documentation completeness, `<5%` installation rework, proactive regional capacity forecasting, total-cost commercial governance, and evidence-backed operational investigation.
 
 > **Data Notice:** All operational records (40 partners, 600 technicians, 10,000 historical deployments, 500 upcoming deployments, 2,000 field reports, 1,000 customer feedback records, 800 incidents, 40 agreements) are **100% synthetic** and deterministically reproducible (`seed=20250901`). Public company facts (`PUB-*`) and BLS SOC 49-2022 wage benchmarks (`EXT-*`) are explicitly tagged and documented in [`SOURCES.md`](./SOURCES.md).
@@ -59,7 +66,7 @@ Set `GEMINI_API_KEY` in `.env` (server-side only — never exposed in frontend b
 cd backend
 .venv\Scripts\python.exe -m pytest -v
 ```
-Latest verified run: **32 passed** (data integrity, analytics, forecasting, RAG retrieval, 16-question agent benchmark, SQL safety guard, prompt-injection isolation, API endpoints). See [`TEST_REPORT.md`](./TEST_REPORT.md).
+Latest verified run: **35 passed, 0 failed** (data integrity, analytics, forecasting, RAG retrieval, 16-question agent benchmark, SQL safety guard, prompt-injection isolation, API endpoints, input length cap, zero API-key exposure). Live production verification passed **11/11 checks** on desktop (`1440x900`) and mobile (`390x844`) with **0 console, CORS, or failed network errors**. See [`TEST_REPORT.md`](./TEST_REPORT.md).
 
 ---
 
