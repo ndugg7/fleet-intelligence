@@ -62,3 +62,10 @@ def test_agent_status_never_exposes_api_key():
     body_text = res.text.lower()
     assert "gemini_api_key" not in body_text
     assert "aiza" not in body_text
+    assert "daily_limit" in res.json()["mode"]
+
+
+def test_agent_input_length_limit():
+    too_long = "x" * 650
+    res = client.post("/api/agent/query", json={"question": too_long})
+    assert res.status_code == 422

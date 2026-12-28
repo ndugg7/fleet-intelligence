@@ -1,11 +1,12 @@
 """Application configuration via environment variables."""
+import os
 from pathlib import Path
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
 BASE_DIR = Path(__file__).resolve().parent.parent  # backend/
 REPO_ROOT = BASE_DIR.parent
-DATA_DIR = REPO_ROOT / "data"
+DATA_DIR = Path(os.environ.get("DATA_DIR", str(REPO_ROOT / "data")))
 
 
 class Settings(BaseSettings):
@@ -29,6 +30,9 @@ class Settings(BaseSettings):
     llm_provider: str = "gemini"
     gemini_api_key: str = ""
     gemini_model: str = "gemini-2.5-flash"
+    gemini_daily_limit: int = 150
+    gemini_timeout_seconds: float = 18.0
+    gemini_max_input_chars: int = 8000
     embedding_provider: str = "local_tfidf_svd"
     embedding_model: str = "BAAI/bge-small-en-v1.5"
 

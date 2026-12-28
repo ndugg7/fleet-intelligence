@@ -2,7 +2,7 @@
 
 **Date:** 2026-12-28  
 **Command:** `backend\.venv\Scripts\python.exe -m pytest -v`  
-**Result:** **34 passed, 0 failed** (12.73s)
+**Result:** **35 passed, 0 failed** (14.38s)
 
 ## Backend Test Summary
 | Test Module | Tests | Status | What It Verifies |
@@ -11,7 +11,7 @@
 | `test_analytics.py` | 6 | Passed | 30/25/25/20 scorecard math, overview matches DB totals, PRT-003 risk flags, 3M holdout forecast MAPE/RMSE, monotonic scenario simulator, NE root-cause ranking |
 | `test_rag.py` | 2 | Passed | Sentence-aware chunk bounds, hybrid BM25+LSA retrieval with `provenance` and `region` metadata filters |
 | `test_agent_benchmark.py` | 18 | Passed | **16 benchmark questions** (NE rework, TX expansion, PRT-011 vs PRT-018, 40% surge, renewals, PIP review, weekly briefing, tech problems, public 95% target, regional snapshots, unauthorized proprietary refusal, DROP TABLE block) + SQL write-guard + `FR-1999` prompt-injection isolation |
-| `test_api.py` | 5 | Passed | All FastAPI GET/POST endpoints, 404 handling, downloadable Markdown reports, 400 rejection on write SQL, `96-dim TruncatedSVD` methodology alignment, and zero API key exposure on `/api/agent/status` |
+| `test_api.py` | 6 | Passed | All FastAPI GET/POST endpoints, 404 handling, downloadable Markdown reports, 400 rejection on write SQL, `96-dim TruncatedSVD` methodology alignment, zero API key exposure on `/api/agent/status`, and 600-char agent input length limit |
 
 ## Frontend Build & Security Verification
 - **Command:** `cd frontend && npm run build`

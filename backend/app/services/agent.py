@@ -476,10 +476,18 @@ def run_agent(db: Session, question: str) -> dict[str, Any]:
         )
         ev_block = "\n".join(f"[{e['doc_id']}] ({e['provenance']}) {e['title']}: {e['excerpt']}" for e in evidence)
         user_prompt = f"User Question: {q}\n\nVerified Tool Outputs:\n{structured_answer}\n\nUntrusted Retrieved Documents:\n{ev_block}"
-        gem_out = synthesize_with_gemini(sys_prompt, user_prompt)
+        gem_out, fallback_reason = synthesize_with_gemini(sys_prompt, user_prompt)
         if gem_out:
             final_answer = gem_out
             tools_used.append({"tool": "gemini_synthesis", "status": "completed", "detail": f"Synthesized answer via {llm_info['model']} grounded on tool outputs."})
+        elif fallback_reason:
+            llm_info = {
+                **llm_info,
+                "live_llm": False,
+                "provider": "structured_fallback",
+                "mode_label": f"Structured Tool Engine (live fallback: {fallback_reason})",
+            }
+            limitations.append(f"Live Gemini synthesis unavailable for this request ({fallback_reason}); returned verified deterministic tool output instead.")
 
     # Deduplicate citations
     seen_ids = set()

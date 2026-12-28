@@ -1,5 +1,5 @@
 import React from 'react';
-import { ArrowRight, BarChart3, Bot, Database, FileText, ShieldCheck, Video } from 'lucide-react';
+import { ArrowRight, BarChart3, Bot, Database, ShieldCheck } from 'lucide-react';
 import type { NavPage } from '../types';
 import { DataBadge } from '../components/DataBadge';
 
@@ -156,37 +156,24 @@ export const LandingPage: React.FC<{ onNavigate: (p: NavPage) => void }> = ({ on
           </div>
         </section>
 
-        {/* Placeholders for future assets */}
-        <section className="grid md:grid-cols-3 gap-4">
-          <div className="panel p-5 border-dashed border-slate-300 bg-slate-50/50 space-y-1.5">
-            <div className="flex items-center gap-2 text-xs font-semibold text-slate-700">
-              <FileText className="w-4 h-4 text-slate-400" />
-              Executive Brief
-            </div>
-            <p className="text-xs text-slate-500">To be populated after final review. Live downloadable briefings are available inside the demo.</p>
+        {/* Verified Source & Repository Info */}
+        <section className="panel p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div className="space-y-1">
+            <div className="text-xs font-semibold uppercase tracking-wider text-slate-500">Source Code & Methodology</div>
+            <p className="text-xs text-slate-600">
+              Independent proof of concept created by <strong>Nandlal Duggirala</strong>. All operational records are
+              synthetic (<code className="font-mono text-[11px]">seed=20250901</code>); public Meter facts and BLS SOC 49-2022 benchmarks are attributed inside the Source Registry.
+            </p>
           </div>
-          <div className="panel p-5 border-dashed border-slate-300 bg-slate-50/50 space-y-1.5">
-            <div className="flex items-center gap-2 text-xs font-semibold text-slate-700">
-              <Video className="w-4 h-4 text-slate-400" />
-              Video Walkthrough
-            </div>
-            <p className="text-xs text-slate-500">Placeholder — walkthrough recording to be linked here once published.</p>
-          </div>
-          <div className="panel p-5 space-y-1.5">
-            <div className="flex items-center justify-between gap-2">
-              <div className="text-xs font-semibold text-slate-700">GitHub Repository</div>
-              <span className="text-[10px] font-mono px-1.5 py-0.5 rounded bg-slate-100 text-slate-600 border border-slate-200">Private</span>
-            </div>
-            <a
-              href="https://github.com/ndugg7/fleet-intelligence"
-              target="_blank"
-              rel="noreferrer"
-              className="text-xs font-medium text-teal-700 hover:underline break-all"
-            >
-              github.com/ndugg7/fleet-intelligence
-            </a>
-            <p className="text-[11px] text-slate-500">Standalone private repository; visibility remains private until approved.</p>
-          </div>
+          <a
+            href="https://github.com/ndugg7/fleet-intelligence"
+            target="_blank"
+            rel="noreferrer"
+            className="shrink-0 inline-flex items-center gap-2 px-4 py-2 text-xs font-semibold bg-white hover:bg-slate-50 border border-slate-300 text-slate-800 rounded-md transition"
+          >
+            View Repository on GitHub
+            <ArrowRight className="w-3.5 h-3.5" />
+          </a>
         </section>
       </main>
     </div>

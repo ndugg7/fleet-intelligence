@@ -11,11 +11,11 @@ router = APIRouter(prefix="/api/agent", tags=["agent"])
 
 
 class AgentQueryRequest(BaseModel):
-    question: str = Field(min_length=3, max_length=1000)
+    question: str = Field(min_length=3, max_length=600)
 
 
 class SafeSqlRequest(BaseModel):
-    sql: str = Field(min_length=6, max_length=1000)
+    sql: str = Field(min_length=6, max_length=600)
 
 
 @router.get("/status")
